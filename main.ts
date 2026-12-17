@@ -29,6 +29,13 @@ if (codePoints < 1 || codePoints > 200) {
 if (LINE.includes("\n")) {
   throw new Error("Reply must be a single line.");
 }
+// Gate self-checks beyond length: the line must stay on subject (a cat
+// covering for a vacationing owner) if anyone edits the reply later.
+for (const required of ["Out of office", "vacation", "cat"]) {
+  if (!LINE.includes(required)) {
+    throw new Error(`Reply must mention "${required}".`);
+  }
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
